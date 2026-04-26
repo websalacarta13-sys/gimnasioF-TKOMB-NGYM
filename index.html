@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FİT KOMBİN GYM | Nevşehir'in En İyi Spor Salonu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'neon-orange': '#FF6B35',
+                        'neon-green': '#39FF14',
+                        'dark-bg': '#0a0a0a',
+                        'card-bg': '#141414',
+                    },
+                    fontFamily: {
+                        'oswald': ['Oswald', 'sans-serif'],
+                        'roboto': ['Roboto', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .hero-bg {
+            position: relative;
+            height: 100vh;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+            overflow: hidden;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 107, 53, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(57, 255, 20, 0.1) 0%, transparent 50%);
+            animation: pulse-bg 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse-bg {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .grid-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                linear-gradient(rgba(255, 107, 53, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 107, 53, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: grid-move 20s linear infinite;
+        }
+
+        @keyframes grid-move {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(50px); }
+        }
+
+        /* Glitch Text Effect */
+        .glitch {
+            position: relative;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+        }
+
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 #FF6B35;
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim-2 3s infinite linear alternate-reverse;
+        }
+
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 #39FF14;
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim 2.5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(10px, 9999px, 85px, 0); }
+            20% { clip: rect(63px, 9999px, 130px, 0); }
+            40% { clip: rect(25px, 9999px, 145px, 0); }
+            60% { clip: rect(89px, 9999px, 55px, 0); }
+            80% { clip: rect(45px, 9999px, 99px, 0); }
+            100% { clip: rect(12px, 9999px, 120px, 0); }
+        }
+
+        @keyframes glitch-anim-2 {
+            0% { clip: rect(65px, 9999px, 100px, 0); }
+            20% { clip: rect(15px, 9999px, 60px, 0); }
+            40% { clip: rect(85px, 9999px, 140px, 0); }
+            60% { clip: rect(35px, 9999px, 80px, 0); }
+            80% { clip: rect(95px, 9999px, 130px, 0); }
+            100% { clip: rect(5px, 9999px, 50px, 0); }
+        }
+
+        /* Neon Button */
+        .neon-btn {
+            position: relative;
+            display: inline-block;
+            padding: 15px 40px;
+            color: #FF6B35;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            border: 2px solid #FF6B35;
+            border-radius: 5px;
+            transition: all 0.3s;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(255, 107, 53, 0.3);
+        }
+
+        .neon-btn:hover {
+            color: #0a0a0a;
+            background: #FF6B35;
+            box-shadow: 0 0 30px rgba(255, 107, 53, 0.6), 0 0 60px rgba(255, 107, 53, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Card Hover */
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.2);
+        }
+
+        /* Progress Bar Animation */
+        .progress-bar {
+            width: 0;
+            transition: width 1.5s ease-out;
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .float-anim { animation: float 6s ease-in-out infinite; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #FF6B35; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #e55a2b; }
+
+        /* Image Gallery */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Testimonial Card */
+        .testimonial-card {
+            background: linear-gradient(145deg, #141414, #1a1a1a);
+            border: 1px solid rgba(255, 107, 53, 0.1);
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover {
+            border-color: rgba(255, 107, 53, 0.5);
+            transform: translateY(-5px);
+        }
+
+        /* Navigation */
+        .nav-scrolled {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Counter Animation */
+        .counter {
+            font-family: 'Oswald', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #FF6B35;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox.active { display: flex; }
+        .lightbox img { max-width: 90%; max-height: 90%; border-radius: 10px; }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .mobile-menu.active { transform: translateX(0); }
+
+        /* Particle Canvas */
+        #particles-canvas {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-oswald font-bold text-white tracking-wider">
+                FİT <span class="text-neon-orange">KOMBİN</span> GYM
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#anasayfa" class="text-white hover:text-neon-orange transition-colors font-medium">Ana Sayfa</a>
+                <a href="#hakkimizda" class="text-white hover:text-neon-orange transition-colors font-medium">Hakkımızda</a>
+                <a href="#hizmetler" class="text-white hover:text-neon-orange transition-colors font-medium">Hizmetler</a>
+                <a href="#galeri" class="text-white hover:text-neon-orange transition-colors font-medium">Galeri</a>
+                <a href="#yorumlar" class="text-white hover:text-neon-orange transition-colors font-medium">Yorumlar</a>
+                <a href="#iletisim" class="neon-btn text-sm py-2 px-6">İletişim</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 w-80 h-full bg-dark-bg z-50 p-8 shadow-2xl">
+        <button id="close-menu" class="absolute top-6 right-6 text-white text-2xl">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="flex flex-col space-y-6 mt-12">
+            <a href="#anasayfa" class="text-white text-xl font-oswald hover:text-neon-orange">Ana Sayfa</a>
+            <a href="#hakkimizda" class="text-white text-xl font-oswald hover:text-neon-orange">Hakkımızda</a>
+            <a href="#hizmetler" class="text-white text-xl font-oswald hover:text-neon-orange">Hizmetler</a>
+            <a href="#galeri" class="text-white text-xl font-oswald hover:text-neon-orange">Galeri</a>
+            <a href="#yorumlar" class="text-white text-xl font-oswald hover:text-neon-orange">Yorumlar</a>
+            <a href="#iletisim" class="text-white text-xl font-oswald hover:text-neon-orange">İletişim</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="anasayfa" class="hero-bg flex items-center justify-center relative">
+        <div class="grid-overlay"></div>
+        <canvas id="particles-canvas"></canvas>
+        
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <div class="mb-4 inline-block px-4 py-2 border border-neon-orange rounded-full text-neon-orange text-sm font-bold tracking-widest uppercase animate-pulse">
+                Nevşehir'in #1 Spor Salonu
+            </div>
+            
+            <h1 class="glitch text-6xl md:text-8xl font-oswald font-bold mb-6" data-text="FİT KOMBİN GYM">
+                FİT KOMBİN GYM
+            </h1>
+            
+            <p class="text-xl md:text-2xl text-gray-300 mb-4 max-w-2xl mx-auto font-light">
+                Sınırlarını Zorla, Hedeflerine Ulaş!
+            </p>
+            
+            <p class="text-gray-400 mb-8 max-w-xl mx-auto">
+                Güzelyurt, 80. Yıl Blv. Milenyum Sitesi D:106/B, Nevşehir Merkez
+            </p>
+            
+            <div class="flex flex-col md:flex-row gap-4 justify-center items-center">
+                <a href="tel:+905448465050" class="neon-btn">
+                    <i class="fas fa-phone-alt mr-2"></i> Hemen Ara
+                </a>
+                <a href="#iletisim" class="px-8 py-4 border border-white text-white rounded hover:bg-white hover:text-black transition-all font-oswald uppercase tracking-wider">
+                    Konum Bul
+                </a>
+            </div>
+
+            <div class="mt-16 flex justify-center space-x-12 text-center">
+                <div class="float-anim">
+                    <div class="counter" data-target="500">0</div>
+                    <div class="text-gray-400 text-sm uppercase tracking-wider">Mutlu Üye</div>
+                </div>
+                <div class="float-anim" style="animation-delay: 1s;">
+                    <div class="counter" data-target="50">0</div>
+                    <div class="text-gray-400 text-sm uppercase tracking-wider">Profesyonel Ekipman</div>
+                </div>
+                <div class="float-anim" style="animation-delay: 2s;">
+                    <div class="counter" data-target="4.7">0</div>
+                    <div class="text-gray-400 text-sm uppercase tracking-wider">Yıldız Puanı</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#hakkimizda" class="text-white text-3xl">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="hakkimizda" class="py-20 bg-dark-bg relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-neon-orange opacity-5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-neon-green opacity-5 rounded-full blur-3xl"></div>
+        
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <div class="inline-block px-4 py-2 bg-neon-orange bg-opacity-20 text-neon-orange rounded-full text-sm font-bold mb-4">
+                        HAKKIMIZDA
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-oswald font-bold mb-6">
+                        NEVŞEHİR'İN <span class="text-neon-orange">EN İYİ</span> SPOR SALONU
+                    </h2>
+                    <p class="text-gray-400 text-lg mb-6 leading-relaxed">
+                        FİT KOMBİN GYM, Nevşehir Merkez'de profesyonel spor hizmetleri sunan modern bir fitness merkezidir. 
+                        En son teknoloji ekipmanlarımız, uzman eğitmen kadromuz ve motive edici ortamımızla 
+                        fitness yolculuğunuzda yanınızdayız.
+                    </p>
+                    <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                        Güzelyurt Mahallesi'nde, Milenyum Sitesi içerisinde yer alan salonumuzda 
+                        cardio, ağırlık, fonksiyonel antrenman ve kişisel eğitim hizmetleri sunuyoruz.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-neon-orange bg-opacity-20 rounded-full flex items-center justify-center text-neon-orange">
+                                <i class="fas fa-dumbbell text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-white">Modern Ekipman</div>
+                                <div class="text-sm text-gray-500">Son teknoloji aletler</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-neon-green bg-opacity-20 rounded-full flex items-center justify-center text-neon-green">
+                                <i class="fas fa-user-shield text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-white">Uzman Eğitmenler</div>
+                                <div class="text-sm text-gray-500">Profesyonel kadro</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-blue-500 bg-opacity-20 rounded-full flex items-center justify-center text-blue-500">
+                                <i class="fas fa-clock text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-white">Esnek Saatler</div>
+                                <div class="text-sm text-gray-500">Size uygun program</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-purple-500 bg-opacity-20 rounded-full flex items-center justify-center text-purple-500">
+                                <i class="fas fa-heart text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-white">Sağlık Odaklı</div>
+                                <div class="text-sm text-gray-500">Bilimsel yaklaşım</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal relative">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-gray-800">
+                        <img src="https://dqfezvxnoplmwpcmsrix.supabase.co/storage/v1/object/public/listing-photos/abc844b3-9bcf-4185-8cc6-57a0b7dbd610/thumbnail.jpg" 
+                             alt="FİT KOMBİN GYM İç Mekan" 
+                             class="w-full h-auto transform hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60"></div>
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 bg-neon-orange text-white p-6 rounded-lg shadow-xl">
+                        <div class="text-3xl font-oswald font-bold">4.7/5</div>
+                        <div class="text-sm">Yandex Maps Puanı</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="hizmetler" class="py-20 bg-card-bg relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <div class="inline-block px-4 py-2 bg-neon-orange bg-opacity-20 text-neon-orange rounded-full text-sm font-bold mb-4">
+                    HİZMETLERİMİZ
+                </div>
+                <h2 class="text-4xl md:text-5xl font-oswald font-bold">
+                    HEDEFLERİNE ULAŞMAK İÇİN <span class="text-neon-orange">TÜM İMKANLAR</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="service-card bg-dark-bg rounded-xl p-8 border border-gray-800 reveal">
+                    <div class="w-16 h-16 bg-neon-orange bg-opacity-20 rounded-xl flex items-center justify-center text-neon-orange mb-6 text-2xl">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <h3 class="text-2xl font-oswald font-bold mb-4">Cardio Bölümü</h3>
+                    <p class="text-gray-400 mb-6">
+                        En son teknoloji koşu bantları, bisikletler ve eliptik bisikletlerle 
+                        kalori yakımını maksimize edin.
+                    </p>
+                    <div class="w-full bg-gray-800 rounded-full h-2 mb-2">
+                        <div class="progress-bar bg-neon-orange h-2 rounded-full" data-width="95%"></div>
+                    </div>
+                    <span class="text-sm text-gray-500">Ekipman Doluluk: 95%</span>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="service-card bg-dark-bg rounded-xl p-8 border border-gray-800 reveal">
+                    <div class="w-16 h-16 bg-neon-green bg-opacity-20 rounded-xl flex items-center justify-center text-neon-green mb-6 text-2xl">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3 class="text-2xl font-oswald font-bold mb-4">Ağırlık Bölümü</h3>
+                    <p class="text-gray-400 mb-6">
+                        Serbest ağırlıklardan makine-based ekipmanlara kadar 
+                        kas gelişimi için ihtiyacınız olan her şey.
+                    </p>
+                    <div class="w-full bg-gray-800 rounded-full h-2 mb-2">
+                        <div class="progress-bar bg-neon-green h-2 rounded-full" data-width="90%"></div>
+                    </div>
+                    <span class="text-sm text-gray-500">Ekipman Doluluk: 90%</span>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="service-card bg-dark-bg rounded-xl p-8 border border-gray-800 reveal">
+                    <div class="w-16 h-16 bg-blue-500 bg-opacity-20 rounded-xl flex items-center justify-center text-blue-500 mb-6 text-2xl">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <h3 class="text-2xl font-oswald font-bold mb-4">Kişisel Antrenman</h3>
+                    <p class="text-gray-400 mb-6">
+                        Uzman eğitmenlerimizle birebir çalışarak 
+                        hedeflerinize daha hızlı ulaşın.
+                    </p>
+                    <div class="w-full bg-gray-800 rounded-full h-2 mb-2">
+                        <div class="progress-bar bg-blue-500 h-2 rounded-full" data-width="100%"></div>
+                    </div>
+                    <span class="text-sm text-gray-500">Uzman Kadro: 100%</span>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="service-card bg-dark-bg rounded-xl p-8 border border-gray-800 reveal">
+                    <div class="w-16 h-16 bg-purple-500 bg-opacity-20 rounded-xl flex items-center justify-center text-purple-500 mb-6 text-2xl">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3 class="text-2xl font-oswald font-bold mb-4">Fonksiyonel Fitness</h3>
+                    <p class="text-gray-400 mb-6">
+                        Crossfit tarzı fonksiyonel antrenmanlarla 
+                        günlük hayatınızda daha güçlü olun.
+                    </p>
+                    <div class="w-full bg-gray-800 rounded-full h-2 mb-2">
+                        <div class="progress-bar bg-purple-500 h-2 rounded-full" data-width="85%"></div>
+                    </div>
+                    <span class="text-sm text-gray-500">Aktif Program: 85%</span>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="service-card bg-dark-bg rounded-xl p-8 border border-gray-800 reveal">
+                    <div class="w-16 h-16 bg-yellow-500 bg-opacity-20 rounded-xl flex items-center justify-center text-yellow-500 mb-6 text-2xl">
+                        <i class="fas fa-coffee"></i>
+                    </div>
+                    <h3 class="text-2xl font-oswald font-bold mb-4">FİT Coffee</h3>
+                    <p class="text-gray-400 mb-6">
+                        Antrenman öncesi ve sonrası protein içecekleri, 
+                        kahve ve sağlıklı atıştırmalıklar.
+                    </p>
+                    <div class="w-full bg-gray-800 rounded-full h-2 mb-2">
+                        <div class="progress-bar bg-yellow-500 h-2 rounded-full" data-width="100%"></div>
+                    </div>
+                    <span class="text-sm text-gray-500">Hizmet Durumu: Aktif</span>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="service-card bg-dark-bg rounded-xl p-8 border border-gray-800 reveal">
+                    <div class="w-16 h-16 bg-red-500 bg-opacity-20 rounded-xl flex items-center justify-center text-red-500 mb-6 text-2xl">
+                        <i class="fas fa-shower"></i>
+                    </div>
+                    <h3 class="text-2xl font-oswald font-bold mb-4">Soyunma Odaları</h3>
+                    <p class="text-gray-400 mb-6">
+                        Modern, temiz ve konforlu soyunma odaları 
+                        ve duş imkanları.
+                    </p>
+                    <div class="w-full bg-gray-800 rounded-full h-2 mb-2">
+                        <div class="progress-bar bg-red-500 h-2 rounded-full" data-width="100%"></div>
+                    </div>
+                    <span class="text-sm text-gray-500">Hijyen Standartı: Yüksek</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="galeri" class="py-20 bg-dark-bg">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <div class="inline-block px-4 py-2 bg-neon-orange bg-opacity-20 text-neon-orange rounded-full text-sm font-bold mb-4">
+                    GALERİ
+                </div>
+                <h2 class="text-4xl md:text-5xl font-oswald font-bold">
+                    SALONUMUZDAN <span class="text-neon-orange">KARELER</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="gallery-item reveal" onclick="openLightbox(this)">
+                    <img src="https://dqfezvxnoplmwpcmsrix.supabase.co/storage/v1/object/public/listing-photos/abc844b3-9bcf-4185-8cc6-57a0b7dbd610/thumbnail.jpg" 
+                         alt="FİT KOMBİN GYM Cardio Alanı" class="w-full h-64 object-cover">
+                    <div class="gallery-overlay">
+                        <div class="text-white">
+                            <h4 class="font-oswald font-bold text-xl">Cardio Bölümü</h4>
+                            <p class="text-sm text-gray-300">Modern koşu bantları</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item reveal" onclick="openLightbox(this)">
+                    <img src="https://media.istockphoto.com/id/1211886784/photo/modern-gym-interior-with-sport-and-fitness-equipment-fitness-center-interior-interior-workout.jpg?s=612x612&w=0&k=20&c=MCmLSxq-tDeh6XEDWPRewkLJr-FZR734sdNQ3wbExTc=" 
+                         alt="Modern Fitness Ekipmanları" class="w-full h-64 object-cover">
+                    <div class="gallery-overlay">
+                        <div class="text-white">
+                            <h4 class="font-oswald font-bold text-xl">Ağırlık Bölümü</h4>
+                            <p class="text-sm text-gray-300">Profesyonel ekipmanlar</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item reveal" onclick="openLightbox(this)">
+                    <img src="https://thumbs.dreamstime.com/b/modern-fitness-center-interior-design-luxury-gym-hexagon-lighting-wooden-flooring-floors-high-end-equipment-neatly-357896262.jpg" 
+                         alt="Lüks Gym İç Tasarım" class="w-full h-64 object-cover">
+                    <div class="gallery-overlay">
+                        <div class="text-white">
+                            <h4 class="font-oswald font-bold text-xl">Antrenman Alanı</h4>
+                            <p class="text-sm text-gray-300">Geniş ve ferah mekan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item reveal" onclick="openLightbox(this)">
+                    <img src="https://images.squarespace-cdn.com/content/v1/5696733025981d28a35ef8ab/1ac027c0-cae1-4d8a-9e58-32a8ad92680a/Fusion+BRB+cardio+room+BIOFIT+V3.jpeg" 
+                         alt="Cardio Odası" class="w-full h-64 object-cover">
+                    <div class="gallery-overlay">
+                        <div class="text-white">
+                            <h4 class="font-oswald font-bold text-xl">Cardio Odası</h4>
+                            <p class="text-sm text-gray-300">Doğal ışıklandırma</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item reveal" onclick="openLightbox(this)">
+                    <img src="https://dqfezvxnoplmwpcmsrix.supabase.co/storage/v1/object/public/listing-photos/069ecfec-8b0c-4b5d-930f-4e5b75b57370/thumbnail.jpg" 
+                         alt="Nevşehir Spor Salonu" class="w-full h-64 object-cover">
+                    <div class="gallery-overlay">
+                        <div class="text-white">
+                            <h4 class="font-oswald font-bold text-xl">Makine Parkuru</h4>
+                            <p class="text-sm text-gray-300">Komple ekipman seti</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item reveal" onclick="openLightbox(this)">
+                    <img src="https://www.shutterstock.com/image-photo/fitness-equipment-private-gym-konak-260nw-2525351237.jpg" 
+                         alt="Fitness Ekipmanları" class="w-full h-64 object-cover">
+                    <div class="gallery-overlay">
+                        <div class="text-white">
+                            <h4 class="font-oswald font-bold text-xl">Serbest Ağırlık</h4>
+                            <p class="text-sm text-gray-300">Dambıl ve barfiks</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="yorumlar" class="py-20 bg-card-bg">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <div class="inline-block px-4 py-2 bg-neon-orange bg-opacity-20 text-neon-orange rounded-full text-sm font-bold mb-4">
+                    YORUMLAR
+                </div>
+                <h2 class="text-4xl md:text-5xl font-oswald font-bold">
+                    ÜYELERİMİZ <span class="text-neon-orange">NE DİYOR?</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="testimonial-card rounded-xl p-8 reveal">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-neon-orange">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="ml-2 text-gray-400 text-sm">5.0</span>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">
+                        "Nevşehir'deki en iyi spor salonu! Ekipmanlar çok modern, ortam motive edici. 
+                        Özellikle eğitmenler çok ilgili. 6 aydır üyeyim ve çok memnunum."
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-neon-orange rounded-full flex items-center justify-center text-white font-bold text-lg">
+                            A
+                        </div>
+                        <div class="ml-4">
+                            <div class="font-bold text-white">Ahmet K.</div>
+                            <div class="text-sm text-gray-500">Üye - 8 Ay</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card rounded-xl p-8 reveal">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-neon-orange">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="ml-2 text-gray-400 text-sm">4.5</span>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">
+                        "FİT KOMBİN GYM'de kişisel antrenman alıyorum. Hedeflerime ulaşmamda 
+                        çok yardımcı oldular. Temizlik ve hijyen standartları da çok yüksek."
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-neon-green rounded-full flex items-center justify-center text-black font-bold text-lg">
+                            M
+                        </div>
+                        <div class="ml-4">
+                            <div class="font-bold text-white">Mehmet Y.</div>
+                            <div class="text-sm text-gray-500">Kişisel Antrenman</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card rounded-xl p-8 reveal">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-neon-orange">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="ml-2 text-gray-400 text-sm">5.0</span>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">
+                        "Kadınlar için ayrı bölüm olması çok güzel. Rahat ve güvenli bir ortamda 
+                        spor yapabiliyorum. FİT Coffee'deki protein kahveleri de harika!"
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold text-lg">
+                            S
+                        </div>
+                        <div class="ml-4">
+                            <div class="font-bold text-white">Selin A.</div>
+                            <div class="text-sm text-gray-500">Üye - 1 Yıl</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center reveal">
+                <div class="inline-flex items-center space-x-2 bg-dark-bg px-6 py-3 rounded-full border border-gray-800">
+                    <span class="text-neon-orange font-bold text-xl">4.7</span>
+                    <div class="flex text-neon-orange text-sm">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <span class="text-gray-400 text-sm">Yandex Maps Ortalama Puanı</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Map Section -->
+    <section id="iletisim" class="py-20 bg-dark-bg relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <div class="inline-block px-4 py-2 bg-neon-orange bg-opacity-20 text-neon-orange rounded-full text-sm font-bold mb-4">
+                    İLETİŞİM
+                </div>
+                <h2 class="text-4xl md:text-5xl font-oswald font-bold">
+                    BİZE <span class="text-neon-orange">ULAŞIN</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div class="reveal space-y-8">
+                    <div class="bg-card-bg p-8 rounded-xl border border-gray-800">
+                        <h3 class="text-2xl font-oswald font-bold mb-6 text-neon-orange">İLETİŞİM BİLGİLERİ</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-neon-orange bg-opacity-20 rounded-full flex items-center justify-center text-neon-orange flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt text-xl"></i>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-white mb-1">Adres</div>
+                                    <div class="text-gray-400">
+                                        Güzelyurt, 80. Yıl Blv.<br>
+                                        Milenyum Sitesi D:106/B<br>
+                                        50300 Nevşehir Merkez/Nevşehir, Türkiye
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-neon-green bg-opacity-20 rounded-full flex items-center justify-center text-neon-green flex-shrink-0">
+                                    <i class="fas fa-phone-alt text-xl"></i>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-white mb-1">Telefon</div>
+                                    <a href="tel:+905448465050" class="text-gray-400 hover:text-neon-orange transition-colors">
+                                        0544 846 50 50
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-blue-500 bg-opacity-20 rounded-full flex items-center justify-center text-blue-500 flex-shrink-0">
+                                    <i class="fas fa-clock text-xl"></i>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-white mb-1">Çalışma Saatleri</div>
+                                    <div class="text-gray-400">
+                                        Hafta İçi: 06:00 - 23:00<br>
+                                        Hafta Sonu: 08:00 - 22:00
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex space-x-4">
+                            <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-white hover:bg-neon-orange hover:text-white transition-all">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-white hover:bg-neon-orange hover:text-white transition-all">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-white hover:bg-neon-orange hover:text-white transition-all">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <a href="https://yandex.com.tr/maps/org/fit_kombin_gym/124716023533" target="_blank" class="block w-full bg-neon-orange text-white text-center py-4 rounded-xl font-oswald font-bold text-lg uppercase tracking-wider hover:bg-opacity-90 transition-all shadow-lg shadow-neon-orange/30">
+                        <i class="fas fa-location-arrow mr-2"></i> Yandex Maps'te Aç
+                    </a>
+                </div>
+
+                <!-- Map -->
+                <div class="reveal">
+                    <div class="bg-card-bg p-2 rounded-xl border border-gray-800 h-full">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3112.0!2d34.6294!3d38.6244!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzjCsDM3JzI3LjgiTiAzNMKwMzcnNDYuMiJF!5e0!3m2!1str!2str!4v1" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0; min-height: 400px; border-radius: 10px;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-neon-orange to-orange-600 relative overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-10"></div>
+        <div class="container mx-auto px-6 text-center relative z-10 reveal">
+            <h2 class="text-4xl md:text-6xl font-oswald font-bold text-white mb-6">
+                HEMEN BAŞLA!
+            </h2>
+            <p class="text-white text-xl mb-8 max-w-2xl mx-auto opacity-90">
+                İlk antrenmanını ücretsiz deneyimle. Formunu doldur, hemen arayalım!
+            </p>
+            <a href="tel:+905448465050" class="inline-block bg-white text-neon-orange px-10 py-4 rounded-full font-oswald font-bold text-xl uppercase tracking-wider hover:shadow-2xl hover:scale-105 transition-all">
+                <i class="fas fa-phone-alt mr-2"></i> 0544 846 50 50
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-2xl font-oswald font-bold text-white mb-4">
+                        FİT <span class="text-neon-orange">KOMBİN</span> GYM
+                    </h3>
+                    <p class="text-gray-500 text-sm">
+                        Nevşehir'in en modern ve profesyonel spor salonu. 
+                        Hedeflerinize bir adım daha yaklaşın.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-4">Hızlı Bağlantılar</h4>
+                    <ul class="space-y-2 text-gray-500 text-sm">
+                        <li><a href="#anasayfa" class="hover:text-neon-orange transition-colors">Ana Sayfa</a></li>
+                        <li><a href="#hakkimizda" class="hover:text-neon-orange transition-colors">Hakkımızda</a></li>
+                        <li><a href="#hizmetler" class="hover:text-neon-orange transition-colors">Hizmetler</a></li>
+                        <li><a href="#iletisim" class="hover:text-neon-orange transition-colors">İletişim</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-4">Hizmetler</h4>
+                    <ul class="space-y-2 text-gray-500 text-sm">
+                        <li>Cardio Bölümü</li>
+                        <li>Ağırlık Bölümü</li>
+                        <li>Kişisel Antrenman</li>
+                        <li>Fonksiyonel Fitness</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-4">İletişim</h4>
+                    <ul class="space-y-2 text-gray-500 text-sm">
+                        <li><i class="fas fa-map-marker-alt mr-2"></i> Güzelyurt, Nevşehir</li>
+                        <li><i class="fas fa-phone mr-2"></i> 0544 846 50 50</li>
+                        <li><i class="fas fa-envelope mr-2"></i> info@fitkombingym.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-900 pt-8 text-center text-gray-600 text-sm">
+                <p> FİT KOMBİN GYM. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" alt="Galeri Görseli">
+    </div>
+
+    <!-- Back to Top -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-neon-orange text-white w-12 h-12 rounded-full shadow-lg opacity-0 transition-opacity duration-300 hover:bg-opacity-90 z-40 flex items-center justify-center">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Particle Animation
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const particles = [];
+        const particleCount = 50;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = Math.random() * 3 - 1.5;
+                this.speedY = Math.random() * 3 - 1.5;
+                this.color = Math.random() > 0.5 ? '#FF6B35' : '#39FF14';
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = 0.3;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+
+        // Resize canvas on window resize
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Scroll Reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseFloat(counter.getAttribute('data-target'));
+                    const duration = 2000;
+                    const start = 0;
+                    const startTime = performance.now();
+
+                    function updateCounter(currentTime) {
+                        const elapsed = currentTime - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        const easeProgress = 1 - Math.pow(1 - progress, 3);
+                        const current = start + (target - start) * easeProgress;
+                        
+                        counter.textContent = target % 1 === 0 ? Math.floor(current) : current.toFixed(1);
+                        
+                        if (progress < 1) {
+                            requestAnimationFrame(updateCounter);
+                        }
+                    }
+
+                    requestAnimationFrame(updateCounter);
+                    counterObserver.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counters.forEach(counter => counterObserver.observe(counter));
+
+        // Progress Bar Animation
+        const progressBars = document.querySelectorAll('.progress-bar');
+        const progressObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const bar = entry.target;
+                    bar.style.width = bar.getAttribute('data-width');
+                    progressObserver.unobserve(bar);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        progressBars.forEach(bar => progressObserver.observe(bar));
+
+        // Navigation Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+
+            // Back to top button
+            const backToTop = document.getElementById('back-to-top');
+            if (window.scrollY > 500) {
+                backToTop.style.opacity = '1';
+            } else {
+                backToTop.style.opacity = '0';
+            }
+        });
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMenuBtn = document.getElementById('close-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+        });
+
+        // Close mobile menu when clicking on links
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Lightbox
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = img.src;
+            lightbox.classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        // Back to top
+        document.getElementById('back-to-top').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Glitch Text Random Effect
+        setInterval(() => {
+            const glitch = document.querySelector('.glitch');
+            glitch.style.textShadow = `${Math.random() * 4 - 2}px 0 #FF6B35, ${Math.random() * 4 - 2}px 0 #39FF14`;
+        }, 3000);
+    </script>
+</body>
+</html>
